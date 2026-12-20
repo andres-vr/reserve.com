@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": false,
+  "singleQuote": true,
+  "trailingComma": "none",
+  "printWidth": 120,
+  "vueIndentScriptAndStyle": true,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "node_modules",
+    ".nuxt",
+    ".output",
+    ".data",
+    ".nitro",
+    ".cache",
+    "dist",
+    "bun.lock",
+    "public/robots.txt",
+    ".agents",
+    "app/data/cities.ts",
+    "app/data/chain-keywords.ts"
+  ]
+}

@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Install bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
+        with:
+          bun-version-file: package.json
+
+      - name: Install node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Lint
+        run: bun run lint
+
+      - name: Check formatting
+        run: bun run format:check
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test
+        run: bun run test
+
+      - name: Build
+        run: bun run build
+
+      - name: Run Lighthouse CI
+        run: >-
+          bunx @lhci/cli@0.17.0 autorun
+          --no-lighthouserc
+          "--collect.startServerCommand=bunx wrangler dev --port 8787"
+          "--collect.startServerReadyPattern=Ready on"
+          --collect.startServerReadyTimeout=60000
+          --collect.url=http://localhost:8787/
+          --collect.numberOfRuns=3
+          --collect.settings.preset=desktop
+          --assert.assertions.categories:performance=error
+          --assert.assertions.categories:accessibility=error
+          --assert.assertions.categories:best-practices=error
+          --assert.assertions.categories:seo=error
+          --upload.target=temporary-public-storage
+        env:
+          WRANGLER_SEND_METRICS: false
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
+
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci

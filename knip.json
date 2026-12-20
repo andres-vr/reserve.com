@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": ["colada.options.ts"],
+  "ignoreDependencies": ["@iconify-json/flag", "@iconify-json/lucide", "@nuxt/devtools", "vue-tsc"],
+  "ignoreExportsUsedInFile": true
+}

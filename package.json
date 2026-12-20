@@ -1,0 +1,62 @@
+{
+  "name": "travel-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --open",
+    "preview": "bun run build && wrangler dev",
+    "deploy": "bun run build && wrangler deploy",
+    "postinstall": "nuxt prepare",
+    "lint": "oxlint .",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "nuxt typecheck",
+    "test": "vitest run",
+    "ci": "bun run lint && bun run format:check && bun run typecheck && bun run test"
+  },
+  "dependencies": {
+    "@iconify-json/flag": "1.2.18",
+    "@iconify-json/lucide": "1.2.139",
+    "@internationalized/date": "^3.12.4",
+    "@nuxt/devtools": "4.0.0-beta.4",
+    "@nuxt/fonts": "0.14.0",
+    "@nuxt/image": "2.2.1",
+    "@nuxt/ui": "4.12.2",
+    "@pinia/colada": "^1.4.8",
+    "@pinia/colada-nuxt": "1.2.0",
+    "@pinia/nuxt": "1.0.2",
+    "@upstash/redis": "^1.41.1",
+    "dayjs": "^1.11.23",
+    "maplibre-gl": "^6.22.0",
+    "nuxt": "4.7.1",
+    "pinia": "^4.1.0",
+    "radashi": "^13.1.2",
+    "reka-ui": "2.11.0",
+    "tailwindcss": "4.3.3",
+    "vue-qs": "^0.2.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@nuxt/test-utils": "^4.5.0",
+    "h3": "2.0.2",
+    "knip": "^6.56.2",
+    "oxfmt": "^0.83.0",
+    "oxlint": "1.87.0",
+    "typescript": "6.0.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "3.3.12",
+    "wrangler": "4.173.1"
+  },
+  "overrides": {
+    "es-module-lexer": "3.0.6",
+    "esbuild": "0.28.2",
+    "minimatch": "11.0.13",
+    "seroval": "1.9.4",
+    "tar": "8.1.8"
+  },
+  "packageManager": "bun@1.4.5",
+  "trustedDependencies": [
+    "workerd"
+  ]
+}

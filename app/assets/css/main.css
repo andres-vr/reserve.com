@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme static {
+  --font-sans: 'Satoshi', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-mint-50: #b6ffde;
+  --color-mint-100: #a2ffcf;
+  --color-mint-200: #8dfac1;
+  --color-mint-300: #76f0b3;
+  --color-mint-400: #5ce6a5;
+  --color-mint-500: #3ddc97;
+  --color-mint-600: #12b074;
+  --color-mint-700: #008653;
+  --color-mint-800: #005e33;
+  --color-mint-900: #003916;
+  --color-mint-950: #001701;
+
+  --color-indigo-50: #dff0ff;
+  --color-indigo-100: #bfcfff;
+  --color-indigo-200: #9fafff;
+  --color-indigo-300: #818fff;
+  --color-indigo-400: #6570e9;
+  --color-indigo-500: #4c4fd0;
+  --color-indigo-600: #3c3daf;
+  --color-indigo-700: #2e2c90;
+  --color-indigo-800: #201b72;
+  --color-indigo-900: #130a55;
+  --color-indigo-950: #080039;
+}
+
+@layer theme {
+  :root:not(.dark) {
+    --ui-border-accented: var(--ui-border);
+  }
+}
+
+@utility field-button {
+  @apply w-full min-w-0 cursor-pointer justify-start;
+}
+
+@utility flag-icon {
+  @apply aspect-4/3 h-4! w-auto! self-center overflow-hidden rounded-[3px] outline -outline-offset-1 outline-black/10;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-white);
+  }
+}

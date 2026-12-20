@@ -1,0 +1,32 @@
+# Nuxt dev/build outputs
+public/flags
+.output
+.wrangler
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+.lighthouseci
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+.env*
+!.env.example
+
+# Local API response fixtures
+responses/

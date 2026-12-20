@@ -5,10 +5,7 @@ const CACHE_TTL_SECONDS = 24 * 60 * 60
 
 const { upstashRedisRestUrl: url, upstashRedisRestToken: token } = useRuntimeConfig()
 
-  const config = useRuntimeConfig(event)
-  const url = config.upstashRedisRestUrl || process.env.UPSTASH_REDIS_REST_URL
-  const token = config.upstashRedisRestToken || process.env.UPSTASH_REDIS_REST_TOKEN
-  if (!url || !token) return null
+const redis = !url || !token ? null : new Redis({ url, token })
 
 export async function cacheGet<T extends z.ZodType>(key: string, schema: T): Promise<z.output<T> | null> {
   if (!redis) {

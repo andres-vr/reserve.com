@@ -11,11 +11,9 @@ function parseJson(text: string): unknown {
   }
 }
 
-function jinkoHeaders(event: H3Event) {
-  const { jinkoApiKey } = useRuntimeConfig(event)
-  return {
-    'X-API-Key': jinkoApiKey,
-    'Content-Type': 'application/json'
+function errorMessage(body: JinkoError): string | undefined {
+  if (typeof body.error === 'string') {
+    return body.error
   }
   return body.error?.message ?? body.message ?? body.detail
 }
